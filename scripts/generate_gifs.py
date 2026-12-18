@@ -121,7 +121,7 @@ register('glute-stretch',pose((71,118),(72,83),(101,104),(124,129),(95,92),(78,9
  pose((71,118),(82,84),(101,104),(124,129),(95,92),(78,99),(99,95),(104,100)),
  lambda d,p,t:mat(d))
 # On a treadmill the alternation is a walking cycle, not sliding the entire character.
-for name,inc in [('treadmill-walking',0),('incline-treadmill-walking',9)]:
+for name,inc in [('incline-treadmill-walking',9)]:
     register(name,pose((87,83-inc*.4),(89,49-inc*.4),(105,105),(115,125-inc*.8),(70,106),(57,126-inc*.2),(75,68),(68,84),(99,67),(110,74)),
       pose((87,81-inc*.4),(89,47-inc*.4),(70,106),(57,126-inc*.2),(105,105),(115,125-inc*.8),(99,67),(110,74),(75,68),(68,84)),
       lambda d,p,t,inc=inc:treadmill(d,inc))

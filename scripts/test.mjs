@@ -13,12 +13,17 @@ for(const day of days){
 }
 assert.equal(referenced.size,27,'Every exercise must be accessible through the weekly program');
 for(const id of referenced){
+ if(id==='treadmill-walking'){
+  assert.ok(existsSync(new URL('../assets/thumbs/treadmill-walking.png',import.meta.url)));
+  assert.ok(!existsSync(new URL('../assets/gifs/treadmill-walking.gif',import.meta.url)));
+  continue;
+ }
  for(const path of ['assets/gifs/'+id+'.gif','assets/thumbs/'+id+'.png']){
   assert.ok(existsSync(new URL('../'+path,import.meta.url)),path);
  }
  assert.equal(readFileSync(new URL('../assets/gifs/'+id+'.gif',import.meta.url)).subarray(0,3).toString(),'GIF');
 }
-console.log('OK: 7 days, 4 training days, 27 referenced exercises, all GIFs and thumbnails present.');
+console.log('OK: 7 days, 4 training days, 27 referenced exercises, 26 GIFs, static walking illustration and thumbnails present.');
 
 const {names,weekdays,laoUnits}=await import('../src/i18n.js');
 assert.equal(weekdays.length,7);

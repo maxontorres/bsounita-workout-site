@@ -49,12 +49,15 @@ function render(){
     </button>`).join('') || `<p>${t('ມື້ພັກ','Rest day')}</p>`;
 }
 function detail(item){
+  const image = item.id === 'treadmill-walking'
+    ? 'assets/thumbs/treadmill-walking.png'
+    : `assets/gifs/${item.id}.gif`;
   selected=item;
   $('#name').textContent=name(item);
   $('#close').setAttribute('aria-label',t('ປິດ','Close'));
   const rest=(label,seconds)=>`<button data-time="${seconds}">${label} · ${units(seconds+' sec')}</button>`;
   $('section').innerHTML=`
-    <img src="assets/gifs/${item.id}.gif" alt="${name(item)}">
+    <img src="${image}" alt="${name(item)}">
     <strong>${amount(item)}</strong>
     ${item.sets?`<p>${t('ນ້ຳໜັກເລີ່ມຕົ້ນ','Starting weight')} · ${units(item.weight)}</p>
     ${rest(t('ພັກລະຫວ່າງເຊັດ','Between sets'),item.setRest)}
