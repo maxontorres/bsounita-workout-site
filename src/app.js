@@ -35,7 +35,7 @@ function render(){
   day=days[index];
   $('#back').hidden=!day;
   $('h1').textContent=day?title(index):'';
-  document.title=day?title(index):t('ຕາຕະລາງອອກກຳລັງກາຍ','Workout');
+  document.title = day ? title(index) + ' · Sounita Workout Plan' : 'Sounita Workout Plan';
   if(!day){
     main.innerHTML=days.map((d,i)=>`<a href="#${d.key}">${title(i)}</a>`).join('');
     return;
