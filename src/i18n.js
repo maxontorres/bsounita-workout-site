@@ -1,24 +1,35 @@
-// UI copy lives here. Add a lo dictionary with identical keys, then add the Lao
-// translations of days and exercises. English remains the documented fallback.
-const messages = {
-  en: {
-    appName:'The Hourglass', routine:'Weekly routine', profile:'Your training plan',
-    schedule:'Training week', currentDay:'Today', beginner:'Weeks 1–2', full:'Week 3+',
-    beginnerNote:'Start with 2 working sets per resistance exercise. Keep 3 good repetitions in reserve.',
-    fullNote:'Use the full plan only when recovery is good. Keep 1–3 good repetitions in reserve.',
-    warmup:'Warm-up', workout:'Exercises', cooldown:'Cooldown', sets:'Sets', reps:'Reps / time',
-    weight:'Starting weight', rest:'Rest between sets', transition:'Rest before next exercise',
-    demo:'View demonstration', technique:'Technique', equipment:'Equipment', draft:'Draft illustration · confirm form with a trainer.',
-    completed:'Complete', markComplete:'Mark complete', undo:'Undo completion', completedCount:'completed',
-    trainingDay:'Training day', recoveryDay:'Recovery day', restDay:'Rest day', restTimer:'Rest timer',
-    startRest:'Start rest', stopRest:'Stop timer', resetDay:'Reset day', tapGif:'Tap an exercise image to see the GIF and technique.',
-    noExercise:'Rest day', restMessage:'No structured workout today. Normal daily activities are fine.',
-    note:'Starting loads are trial weights. Use the lowest comfortable setting and reduce the load if technique breaks down.',
-    notMedical:'General training plan for a healthy adult. Adjust for pain, injuries or medical restrictions.',
-    close:'Close', noRest:'As needed', notApplicable:'—'
-  },
-  lo: {} // Intentionally not exposed until reviewed by a Lao speaker.
+export const weekdays = ['ວັນຈັນ','ວັນອັງຄານ','ວັນພຸດ','ວັນພະຫັດ','ວັນສຸກ','ວັນເສົາ','ວັນອາທິດ'];
+export const names = {
+ 'barbell-hip-thrust':'ຍົກສະໂພກດ້ວຍບາເບວ',
+ 'dumbbell-romanian-deadlift':'ເດດລິຟແບບໂຣມານຽນດ້ວຍດຳເບວ',
+ 'bulgarian-split-squat':'ສະຄວອດຂາດຽວພາດຕີນຫຼັງເທິງມ້ານັ່ງ',
+ 'seated-leg-curl':'ນັ່ງງໍຂາດ້ວຍເຄື່ອງ',
+ 'seated-hip-abduction':'ນັ່ງກາງຂາດ້ວຍເຄື່ອງ',
+ 'seated-cable-row':'ນັ່ງດຶງສາຍເຄເບິນເຂົ້າຫາລຳຕົວ',
+ 'lat-pulldown':'ດຶງບາລົງຫາໜ້າເອິກ',
+ 'machine-chest-press':'ດັນເຄື່ອງບໍລິຫານໜ້າເອິກ',
+ 'cable-face-pull':'ດຶງເຊືອກເຂົ້າຫາໃບໜ້າ',
+ 'dead-bug':'ນອນຫງາຍຢຽດແຂນແລະຂາສະຫຼັບຂ້າງ',
+ 'forearm-plank':'ແພລງດ້ວຍສອກ',
+ 'smith-machine-squat':'ສະຄວອດດ້ວຍເຄື່ອງສະມິດ',
+ 'leg-press':'ດັນແຜ່ນດ້ວຍຂາ',
+ 'leg-extension':'ນັ່ງຢຽດຂາດ້ວຍເຄື່ອງ',
+ 'cable-glute-kickback':'ເຕະຂາໄປຫຼັງດ້ວຍສາຍເຄເບິນ',
+ 'standing-calf-raise':'ຢືນຍົກສົ້ນຕີນ',
+ 'dumbbell-lateral-raise':'ຍົກດຳເບວອອກຂ້າງລຳຕົວ',
+ 'cable-pallof-press':'ດັນສາຍເຄເບິນໄປໜ້າຕ້ານການບິດຕົວ',
+ 'reverse-crunch':'ນອນຫງາຍມ້ວນສະໂພກຂຶ້ນ',
+ 'treadmill-walking':'ຍ່າງເທິງລູ່',
+ 'incline-treadmill-walking':'ຍ່າງເທິງລູ່ຊັນ',
+ 'bodyweight-squat':'ສະຄວອດດ້ວຍນ້ຳໜັກຕົວ',
+ 'glute-bridge':'ນອນຫງາຍຍົກສະໂພກ',
+ 'shoulder-circles':'ໝູນບ່າເປັນວົງ',
+ 'hip-flexor-stretch':'ຍືດກ້າມຊີ້ນສະໂພກດ້ານໜ້າ',
+ 'hamstring-stretch':'ຍືດກ້າມຊີ້ນຕົ້ນຂາດ້ານຫຼັງ',
+ 'glute-stretch':'ຍືດກ້າມຊີ້ນກົ້ນ'
 };
-let locale='en';
-export function t(key){return messages[locale]?.[key] ?? messages.en[key] ?? key;}
-export function setLocale(next){locale=messages[next]?next:'en';document.documentElement.lang=locale;}
+const units = {
+ 'Bodyweight':'ນ້ຳໜັກຕົວ','empty bar':'ບາເປົ່າ','Minimum resistance':'ແຮງຕ້ານຕ່ຳສຸດ',
+ 'Unloaded machine':'ບໍ່ເພີ່ມນ້ຳໜັກ',leg:'ຂາ',hand:'ມື',side:'ຂ້າງ',min:'ນາທີ',sec:'ວິນາທີ',kg:'ກິໂລ',reps:'ຄັ້ງ'
+};
+export const laoUnits = value => value.replace(/[A-Za-z]+(?: [a-z]+)?/g,word=>units[word]??word);
