@@ -1,5 +1,5 @@
 import {days,exercises} from './routine.js';
-import {names,weekdays,laoUnits} from './i18n.js';
+import {names,weekdays,laoUnits,formatAmount} from './i18n.js';
 
 const $ = selector => document.querySelector(selector);
 const dialog = $('dialog');
@@ -23,7 +23,7 @@ function progress(){
 function done(item){return progress()[day.key]?.includes(item.id)}
 function amount(item){
   const sets=read('hourglass:phase')==='full'?item.sets:Math.min(2,item.sets);
-  return (sets ? sets+' × ' : '')+units(item.reps);
+  return formatAmount(sets,item.reps,lao);
 }
 function render(){
   dialog.close();

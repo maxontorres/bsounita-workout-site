@@ -33,3 +33,15 @@ const units = {
  'Unloaded machine':'ບໍ່ເພີ່ມນ້ຳໜັກ',leg:'ຂາ',hand:'ມື',side:'ຂ້າງ',min:'ນາທີ',sec:'ວິນາທີ',kg:'ກິໂລ',reps:'ຄັ້ງ'
 };
 export const laoUnits = value => value.replace(/[A-Za-z]+(?: [a-z]+)?/g,word=>units[word]??word);
+
+export function formatAmount(sets, reps, lao) {
+  const [amount, limb] = reps.split(' / ');
+  const [range, unit = 'reps'] = amount.split(' ');
+  const english = {reps:'repetitions', sec:'seconds', min:range==='1'?'minute':'minutes'};
+  const quantity = range+' '+(lao ? units[unit] : english[unit]);
+  const per = limb ? (lao ? ' ຕໍ່'+units[limb] : ' per '+limb) : '';
+  if (!sets) return quantity+per;
+  return lao
+    ? sets+' ເຊັດ ເຊັດລະ '+quantity+per
+    : sets+' sets of '+quantity+per;
+}
