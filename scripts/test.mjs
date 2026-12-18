@@ -43,3 +43,12 @@ assert.equal(formatAmount(2,'10–12 / side',true),'2 ເຊັດ ເຊັດ�
 for(const day of days) for(const item of [...day.warmup,...day.items]){
   for(const lao of [true,false]) assert.doesNotMatch(formatAmount(item.sets,item.reps,lao),/undefined|×|\//);
 }
+
+const {steps} = await import('../src/steps.js');
+for (const id of referenced) {
+  for (const lang of ['lo','en']) {
+    assert.equal(steps[id][lang].length,3,id);
+    for (const line of steps[id][lang]) assert.match(line,lang==='lo'?/[ກ-ໝ]/:/[a-z]/,id);
+  }
+}
+console.log('All 27 exercises have three steps in Lao and English.');

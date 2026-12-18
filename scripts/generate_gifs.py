@@ -107,8 +107,6 @@ register('forearm-plank',pose((89,104),(116,94),(62,114),(35,127),(60,117),(31,1
 register('reverse-crunch',pose((82,120),(48,121),(93,97),(116,97),(91,94),(112,94),(64,129),(83,129)),
  pose((74,110),(48,121),(59,89),(76,77),(55,86),(72,75),(64,129),(83,129)),
  lambda d,p,t:mat(d))
-register('bodyweight-squat',standing(e=(98,65),w=(112,66)),
- pose((65,104),(79,67),(96,107),(87,129),(90,107),(80,129),(100,81),(119,80)))
 register('glute-bridge',pose((77,121),(48,125),(105,98),(129,129),(99,101),(123,129),(64,132),(82,132)),
  pose((77,101),(48,125),(105,98),(129,129),(99,101),(123,129),(64,132),(82,132)),
  lambda d,p,t:mat(d))
@@ -277,27 +275,42 @@ def render():
             pal.info['transparency']=255;frames.append(pal)
         frames[0].save(GIF/f'{id}.gif',save_all=True,append_images=frames[1:],loop=0,duration=50 if id.endswith("treadmill-walking") else 100,transparency=255,disposal=2,optimize=False)
 
-    # Track the near plate in the supplied side view to synchronize the front inset.
-    frames = []
-    with Image.open(ROOT/'scripts/hip-source.gif') as source:
-        for i in range(source.n_frames):
-            source.seek(i)
-            im = source.convert('RGB')
-            bottom = max(y for y in range(130,325) if max(im.getpixel((171,y))) < 80)
-            y = 38+round((bottom-226)*.38)
-            d = ImageDraw.Draw(im)
-            d.rounded_rectangle((149,9,349,105),12,fill='#f7f2ee',outline='#968885')
-            rect(d,(160,y-3,338,y+3),PANTS_L)
-            for x in [181,317]:
-                rect(d,(x-7,y-21,x+7,y+21),PAD)
-                rect(d,(x-4,y-19,x-2,y+19),METAL,None)
-            d.rounded_rectangle((220,y-9,278,y+9),4,fill=TEAL_D,outline=O)
-            line(d,[(224,y-5),(274,y-5)],TEAL_L,2)
-            frames.append(im)
-    frames[0].save(GIF/'barbell-hip-thrust.gif',save_all=True,append_images=frames[1:],loop=0,duration=330)
+    render_imports()
     for f in GIF.glob('*.gif'):
         Image.open(f).convert('RGBA').save(THUMB/f'{f.stem}.png')
+    from squat import render_squat
+    render_squat()
     print('Rendered',len(entries)+len(corrected)+1,'animations')
+
+def render_imports():
+    import subprocess
+    for name,source_name in [('barbell-hip-thrust','hip'),('dumbbell-romanian-deadlift','rdl')]:
+        frames, timings = [], []
+        with Image.open(ROOT/f'scripts/{source_name}-source.gif') as source:
+            for i in range(source.n_frames):
+                source.seek(i)
+                timings.append(source.info['duration'])
+                im = source.convert('RGB')
+                alpha = subprocess.check_output(['node',ROOT/'scripts/matte.mjs',str(im.width)],input=im.tobytes())
+                mask = Image.frombytes('L',im.size,alpha)
+                if source_name == 'hip':
+                    bottom = max(y for y in range(130,325) if max(im.getpixel((171,y))) < 80)
+                    y = 38+round((bottom-226)*.38)
+                    d = ImageDraw.Draw(im)
+                    for layer,metal,plate,padding,edge in [(d,PANTS_L,PAD,TEAL_D,O),(ImageDraw.Draw(mask),0,0,0,0)]:
+                        layer.rectangle((160,y-3,338,y+3),metal,edge)
+                        for x in [181,317]:
+                            layer.rectangle((x-7,y-21,x+7,y+21),plate,edge)
+                        layer.rounded_rectangle((220,y-9,278,y+9),4,fill=padding,outline=edge)
+                    line(d,[(224,y-5),(274,y-5)],TEAL_L,2)
+                pal=im.quantize(colors=255,dither=Image.Dither.NONE)
+                pal.paste(255,mask=mask)
+                pal.info["transparency"]=255
+                frames.append(pal)
+        frames[0].save(GIF/f'{name}.gif',save_all=True,append_images=frames[1:],loop=0,
+                       duration=timings,disposal=2,transparency=255,optimize=False)
+        frames[0].info['transparency']=255
+        frames[0].convert('RGBA').save(THUMB/f'{name}.png')
 
 if __name__ == '__main__':
     render()

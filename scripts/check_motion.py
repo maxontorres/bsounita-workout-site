@@ -32,7 +32,9 @@ for i,leg,arm in [(16,3,9),(48,5,7)]:
 
 with Image.open(GIF/'barbell-hip-thrust.gif') as gif:
     for frame in ImageSequence.Iterator(gif):
-        rgb = frame.convert('RGB')
+        rgb = Image.new("RGB", frame.size, "white")
+        rgba = frame.convert("RGBA")
+        rgb.paste(rgba,mask=rgba.getchannel("A"))
         bottom = max(y for y in range(130,325) if max(rgb.getpixel((171,y))) < 80)
         plate = max(y for y in range(10,101) if max(rgb.getpixel((181,y))) < 90)
         assert abs(plate-59-(bottom-226)*.38) < 2

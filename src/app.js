@@ -1,3 +1,4 @@
+import {steps} from './steps.js';
 import {days,exercises} from './routine.js';
 import {names,weekdays,laoUnits,formatAmount} from './i18n.js';
 
@@ -58,6 +59,7 @@ function detail(item){
   const rest=(label,seconds)=>`<button data-time="${seconds}">${label} · ${units(seconds+' sec')}</button>`;
   $('section').innerHTML=`
     <img src="${image}" alt="${name(item)}">
+    <ol>${steps[item.id][lao ? "lo" : "en"].map(step=>`<li>${step}</li>`).join("")}</ol>
     <strong>${amount(item)}</strong>
     ${item.sets?`<p>${t('ນ້ຳໜັກເລີ່ມຕົ້ນ','Starting weight')} · ${units(item.weight)}</p>
     ${rest(t('ພັກລະຫວ່າງເຊັດ','Between sets'),item.setRest)}
@@ -66,6 +68,7 @@ function detail(item){
     <button id="done">${done(item)?t('ຍົກເລີກການໝາຍ','Undo completion'):t('ສຳເລັດ','Done')}</button>
     <small>${t('ພາບປະກອບເທົ່ານັ້ນ','Illustration only')}</small>`;
   dialog.showModal();
+  dialog.scrollTop=0;
 }
 main.onclick=e=>{
   const row=e.target.closest('.row');

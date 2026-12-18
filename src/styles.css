@@ -36,7 +36,10 @@ dialog { width:min(94%,420px); max-height:94dvh; border:none; border-radius:22px
 dialog::backdrop { background:#08183377; backdrop-filter:blur(5px) }
 dialog header { position:sticky; top:-18px; background:white; margin:0 }
 section,main p { text-align:center }
-section img { display:block; width:100%; height:min(35svh,300px); object-fit:contain; margin:12px auto; background:#f2f6ff; border-radius:16px }
+section img { display:block; width:100%; height:min(35svh,300px); object-fit:contain; margin:12px auto; background:transparent }
 section button { margin:5px 0; border-radius:12px; background:#edf4ff; width:100%; font-size:15px }
 section p { margin:6px auto }
 #done { background:var(--blue); color:white }
+section ol { margin:12px 0 16px; padding-inline-start:1.55em; text-align:left; font-size:15px; overflow-wrap:anywhere }
+section li { padding-left:4px; margin-bottom:5px }
+section li::marker { color:var(--blue); font-weight:700 }

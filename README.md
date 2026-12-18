@@ -13,9 +13,9 @@ The interface does not use personal profiles. Keep profile.local.js out of Git. 
 
 ## Illustrations
 
-The three original detailed demonstrations are retained. Treadmill walking uses a static PNG. The other 23 use a joint-based avatar renderer with scripts/avatar-rig.png. These are stylized illustrations. Automated checks cannot certify exercise technique.
+Bodyweight squats use six illustrated poses, treadmill walking uses a static PNG, and three exercises use imported animations. The other 22 use a joint-based avatar renderer with scripts/avatar-rig.png. These are stylized illustrations. Automated checks cannot certify exercise technique.
 
-With Python and Pillow installed, run the following from the repository root. Regeneration is optional.
+With Node.js, Python and Pillow installed, run the following from the repository root. Regeneration is optional.
 
 ```sh
 python3 scripts/generate_gifs.py
