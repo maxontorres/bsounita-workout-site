@@ -1,6 +1,14 @@
+@font-face {
+  font-family: "Noto Sans Lao Looped";
+  src: url("../assets/fonts/NotoSansLaoLooped.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0E80-0EFF;
+}
+
 * { box-sizing:border-box }
 :root {
-  font: 17px/1.55 system-ui,"Noto Sans Lao","Lao UI",sans-serif;
+  font: 17px/1.55 "Noto Sans Lao Looped",system-ui,"Noto Sans Lao","Lao UI",sans-serif;
   color:#10285a;
   background:linear-gradient(145deg,#f7fbff,#e0edff 70%,#cfdeff) fixed;
   --blue:#1046b7;
